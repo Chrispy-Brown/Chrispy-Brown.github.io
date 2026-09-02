@@ -239,19 +239,48 @@
       text-align: center;
     }
 
-    /* PhotoSwipe custom download button */
+    /* PhotoSwipe custom download button.
+       Explicit light styling is needed because this page's global link colour
+       otherwise inherits the dark body text colour inside PhotoSwipe. */
     .pswp__button--download {
+      position: relative;
+      z-index: 20;
       display: grid !important;
       place-items: center;
+      width: 50px;
+      height: 60px;
+      color: #fff !important;
+      background: transparent !important;
+      border: 0;
+      opacity: .9 !important;
+      cursor: pointer !important;
+      pointer-events: auto !important;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pswp__button--download:hover,
+    .pswp__button--download:focus-visible {
+      color: #fff !important;
+      opacity: 1 !important;
+    }
+
+    .pswp__button--download:focus-visible {
+      outline: 2px solid rgba(255,255,255,.9);
+      outline-offset: -8px;
+      border-radius: 50%;
     }
 
     .pswp__button--download svg {
-      width: 24px;
-      height: 24px;
+      display: block;
+      width: 26px;
+      height: 26px;
       fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
+      stroke: #fff;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
     }
 
     @media (max-width: 1000px) and (min-width: 701px) {
@@ -405,16 +434,20 @@
                 <path d="M5 20h14"></path>
               </svg>`,
             onInit: (el, pswp) => {
-              el.className = 'pswp__button pswp__button--download';
               el.setAttribute('aria-label', 'Download this photograph');
-              el.setAttribute('title', 'Download');
+              el.setAttribute('title', 'Download this photograph');
 
               const updateDownload = () => {
                 const current = pswp.currSlide?.data?.element;
                 const href = current?.dataset?.download || current?.href;
+
                 if (href) {
                   el.href = href;
                   el.setAttribute('download', '');
+                  el.removeAttribute('aria-disabled');
+                } else {
+                  el.removeAttribute('href');
+                  el.setAttribute('aria-disabled', 'true');
                 }
               };
 
