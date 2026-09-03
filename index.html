@@ -10,6 +10,9 @@
       --accent: #b76e79;
       --accent-dark: #8e4a57;
       --muted: #6b6b6b;
+      --ink: #222;
+      --paper: #fff;
+      --soft: #faf7f6;
     }
 
     * { box-sizing: border-box; }
@@ -20,14 +23,16 @@
       display: grid;
       place-items: center;
       padding: 24px;
-      color: #222;
-      background: #fff;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(183,110,121,.08), transparent 34rem),
+        var(--paper);
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.5;
     }
 
     main {
-      width: min(100%, 720px);
+      width: min(100%, 760px);
       text-align: center;
     }
 
@@ -37,61 +42,106 @@
       place-items: center;
       padding: 48px 24px;
       color: #fff;
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 20px 55px rgba(24,24,24,.12);
       background:
-        linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.28)),
+        linear-gradient(180deg, rgba(0,0,0,.24), rgba(0,0,0,.38)),
         url('IMG_2268.JPEG') 30% 30% / cover no-repeat;
     }
 
     h1 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-size: clamp(2.2rem, 7vw, 3.7rem);
       font-weight: 400;
+      letter-spacing: .01em;
+      text-shadow: 0 2px 18px rgba(0,0,0,.2);
     }
 
     .date {
       margin-top: 10px;
       font-weight: 600;
+      letter-spacing: .02em;
     }
 
     .card {
       margin-top: 26px;
-      padding: 28px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #fff, rgba(143,159,138,.04));
-      box-shadow: 0 6px 20px rgba(24,24,24,.06);
+      padding: 32px;
+      border: 1px solid rgba(183,110,121,.10);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff, rgba(183,110,121,.035));
+      box-shadow: 0 10px 30px rgba(24,24,24,.065);
     }
 
     h2 {
       margin: 0 0 12px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.7rem;
+      font-size: 1.8rem;
       font-weight: 400;
     }
 
     p { margin: 0 0 18px; color: var(--muted); }
 
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
       padding: 12px 20px;
       color: #fff;
       background: var(--accent);
       border-radius: 999px;
       text-decoration: none;
-      font-weight: 600;
-      transition: background .2s ease;
+      font-weight: 650;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 7px 18px rgba(183,110,121,.20);
     }
 
-    .btn:hover { background: var(--accent-dark); }
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 9px 22px rgba(142,74,87,.23);
+    }
+
+    .btn.secondary {
+      color: var(--accent-dark);
+      background: #fff;
+      border: 1px solid rgba(183,110,121,.32);
+      box-shadow: none;
+    }
+
+    .btn.secondary:hover { background: var(--soft); }
+
+    .gallery-intro {
+      margin: 26px 0 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0,0,0,.07);
+    }
+
+    .gallery-intro p { margin-bottom: 12px; }
 
     footer { margin-top: 28px; color: #888; }
 
     @media (max-width: 600px) {
       body { padding: 16px; }
-      .hero { min-height: 38vh; padding: 32px 16px; }
-      .card { padding: 24px 18px; }
+      .hero { min-height: 38vh; padding: 32px 16px; border-radius: 12px; }
+      .card { padding: 25px 18px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
     }
   </style>
 </head>
@@ -108,8 +158,21 @@
       <h2>Thank you for coming!</h2>
       <p>We’re so grateful that you joined us to celebrate our wedding. Having you there made the day even more special.</p>
       <p>You can watch the ceremony livestream recording on YouTube below.</p>
-      <a class="btn" href="https://www.youtube.com/watch?v=iZOUzfUZSSo?autoplay=1" target="_blank" rel="noopener">Watch the livestream recording</a>
-      <p style="margin-top: 22px; margin-bottom: 0;">When photos are available, we’ll update this page with a link to them.</p>
+
+      <div class="actions">
+        <a class="btn secondary" href="https://www.youtube.com/watch?v=iZOUzfUZSSo?autoplay=1" target="_blank" rel="noopener">
+          Watch the livestream
+        </a>
+      </div>
+
+      <div class="gallery-intro">
+        <h2>Wedding photos</h2>
+        <p>Our wedding photographs are now available to browse and download.</p>
+        <a class="btn" href="gallery.html" aria-label="Open the wedding photo gallery">
+          View the photo gallery
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
 
     <footer>With love, Brittany &amp; Christopher</footer>
